@@ -945,6 +945,9 @@ function triggerCatAndPetals() {
   // Hide cat after animation
   setTimeout(() => { cat.style.display = 'none'; }, 4100);
 
+  // Play cat meow sounds (sine wave with pitch drop)
+  playCatMeows(6);
+
   // Sunflower petal rain
   const rain = $('sunflower-rain');
   const petalCount = 40;
@@ -958,6 +961,32 @@ function triggerCatAndPetals() {
     p.style.animationDelay = (Math.random() * 2) + 's';
     rain.appendChild(p);
     setTimeout(() => p.remove(), 7000);
+  }
+}
+
+// Generate a simple cat meow using Web Audio API
+function playCatMeows(count) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    let time = ctx.currentTime;
+
+    for (let i = 0; i < count; i++) {
+      // A cat meow is a frequency sweep down (like "mew")
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(900 + Math.random() * 200, time);
+      osc.frequency.exponentialRampToValueAtTime(400, time + 0.4);
+      gain.gain.setValueAtTime(0.3, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.4);
+      time += 0.25;
+    }
+  } catch (e) {
+    // Audio not available; silently ignore
   }
 }
 
