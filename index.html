@@ -491,6 +491,95 @@
   .letter-photo {
     margin: 2rem 0;
     text-align: center;
+    position: relative;
+  }
+
+  /* ---------- Envelope ---------- */
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  .envelope:hover { transform: scale(1.02); }
+  .envelope.back {
+    position: absolute;
+    inset: 0;
+    background: #f3e5d8;
+    border: 2px solid #8b5e3c;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 2;
+  }
+  .envelope.flap-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 110px;
+    background: #e6d5c3;
+    border: 2px solid #8b5e3c;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    clip-path: polygon(0 0, 100% 0, 50% 55%, 0 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .envelope.flap-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 110px;
+    background: #e6d5c3;
+    border: 2px solid #8b5e3c;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    clip-path: polygon(0 100%, 100% 100%, 50% 45%, 0 100%);
+    z-index: 3;
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .envelope.seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px; height: 24px;
+    background: var(--accent-dark);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: #fff;
+    z-index: 4;
+    box-shadow: 0 4px 12px rgba(180,83,9,0.4);
+    transition: opacity 0.4s ease;
+  }
+  .envelope.opened .flap-top {
+    transform: rotateX(180deg);
+  }
+  .envelope.opened .flap-bottom {
+    transform: rotateX(180deg);
+  }
+  .envelope.opened .seal { opacity: 0; }
+
+  /* ---------- Letter Content ---------- */
+  .letter-content {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .envelope.opened ~ .letter-content,
+  .envelope.opened + .letter-content,
+  .envelope.opened .letter-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .letter-content .letter-photo-box {
+    margin: 1rem 0;
+    text-align: center;
     border: 3px solid #d4af37;
     border-radius: 8px;
     padding: 0.5rem;
@@ -498,12 +587,21 @@
     max-width: 100%;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
   }
-  .letter-photo img { max-width: 100%; height: auto; border-radius: 4px; }
-  .letter-placeholder {
-    width: 300px; height: 400px; background: #f3e5d8;
+  .letter-content .letter-photo-box img { max-width: 100%; height: auto; border-radius: 4px; }
+  .letter-content .letter-placeholder {
+    width: 260px; height: 340px; background: #f3e5d8;
     border: 2px dashed #8b5e3c; border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    color: #8b5e3c; font-size: 0.9rem; margin: 2rem auto;
+    color: #8b5e3c; font-size: 0.85rem; margin: 1rem auto;
+  }
+
+  /* ---------- Envelope hint ---------- */
+  .envelope-hint {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-style: italic;
   }
   .letter-seal {
     width: 44px; height: 44px; background: var(--accent-dark);
@@ -669,14 +767,27 @@
     <h2 id="letter-title">A Letter for You</h2>
     <div class="letter">
       <div class="letter-seal">♡</div>
-      <blockquote id="love-quote">"You are my favorite person, my favorite place, and my favorite everything."</blockquote>
-      <div class="letter-photo" id="letter-photo">
-        <div class="letter-placeholder">📷 Add your handwritten letter photo here<br>(Upload your letter image in CONFIG)</div>
+
+      <!-- Envelope -->
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+        <div class="envelope back"></div>
+        <div class="envelope flap-top"></div>
+        <div class="envelope flap-bottom"></div>
+        <div class="envelope seal">♡</div>
       </div>
-      <div class="signature">
-        <div>
-          <div class="name" id="letter-signature">— With all my love, <span>[Your Name]</span></div>
-          <div class="from" id="letter-from">Happy 1st anniversary ❤️</div>
+      <div class="envelope-hint">Tap the envelope to open your letter</div>
+
+      <!-- Letter Content (revealed when envelope opens) -->
+      <div class="letter-content">
+        <blockquote id="love-quote">"You are my favorite person, my favorite place, and my favorite everything."</blockquote>
+        <div class="letter-photo-box" id="letter-photo-box">
+          <div class="letter-placeholder">📷 Add your handwritten letter photo here<br>(Upload your letter image in CONFIG)</div>
+        </div>
+        <div class="signature">
+          <div>
+            <div class="name" id="letter-signature">— With all my love, <span>[Your Name]</span></div>
+            <div class="from" id="letter-from">Happy 1st anniversary ❤️</div>
+          </div>
         </div>
       </div>
     </div>
@@ -783,11 +894,34 @@ $('love-quote').textContent = CONFIG.loveQuote;
 $('hero-date').innerHTML = `Since <span class="date">${new Date(CONFIG.startDate).toLocaleDateString(undefined, {year:'numeric',month:'long',day:'numeric'})}</span>`;
 $('footer-text').textContent = CONFIG.footerText;
 
-// Letter photo
-const letterPhoto = $('letter-photo');
+// Letter photo (inside envelope)
+const letterPhotoBox = $('letter-photo-box');
 if (CONFIG.letterPhoto) {
-  letterPhoto.innerHTML = `<img src="${CONFIG.letterPhoto}" alt="Handwritten letter" loading="lazy">`;
+  letterPhotoBox.innerHTML = `<img src="${CONFIG.letterPhoto}" alt="Handwritten letter" loading="lazy">`;
 }
+
+// Envelope open interaction
+const envelope = $('envelope');
+let envelopeOpened = false;
+
+function toggleEnvelope() {
+  envelopeOpened = !envelopeOpened;
+  if (envelopeOpened) {
+    envelope.classList.add('opened');
+    envelope.setAttribute('aria-expanded', 'true');
+  } else {
+    envelope.classList.remove('opened');
+    envelope.setAttribute('aria-expanded', 'false');
+  }
+}
+
+envelope.addEventListener('click', toggleEnvelope);
+envelope.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    toggleEnvelope();
+  }
+});
 
 /* ---------- Timeline ---------- */
 const timeline = $('timeline');
