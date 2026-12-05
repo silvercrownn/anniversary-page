@@ -38,10 +38,10 @@
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(ellipse at top left, #ffe6f2 0%, transparent 40%),
-                radial-gradient(ellipse at bottom right, #f3e8ff 0%, transparent 40%),
-                linear-gradient(180deg, var(--bg-grad-start), var(--bg-grad-end));
-    background-attachment: fixed;
+    background: linear-gradient(90deg, #e6f3ff 1px, transparent 1px, transparent 2px, #e6f3ff 2px),
+                linear-gradient(90deg, #e6f3ff 1px, transparent 1px, transparent 2px, #e6f3ff 2px);
+    background-size: 100px 10px, 100px 10px;
+    background-position: 0 0, 0 0;
     color: var(--ink);
     line-height: 1.65;
     min-height: 100vh;
@@ -507,15 +507,27 @@
   #running-cat {
     position: fixed;
     bottom: 6rem;
-    left: -120px;
+    left: -140px;
     width: 120px;
     height: auto;
     z-index: 35;
     pointer-events: none;
     display: none;
   }
+
+  /* Cat leg animation (running motion) */
+  #running-cat #cat-leg-path {
+    animation: catLegs 0.3s infinite alternate;
+    transform-origin: center bottom;
+  }
+
+  @keyframes catLegs {
+    0% { transform: rotate(-25deg); }
+    100% { transform: rotate(25deg); }
+  }
+
   @keyframes runAcross {
-    0% { transform: translateX(-140px) scaleX(1); }
+    0% { transform: translateX(-160px) scaleX(1); }
     100% { transform: translateX(110vw) scaleX(1); }
   }
 
@@ -681,7 +693,7 @@
   <span id="music-text">Music</span>
 </div>
 
-<img id="running-cat" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'><path fill='%233e2723' d='M30 80c-2 2-4 5-4 8s2 6 4 8c2 2 5 2 7 0l20-20c2-2 2-5 0-7s-3-5-5-5c-2 0-4 2-4 4zM50 75c-1 1-2 3-2 5s1 4 2 5c1 1 3 1 4 0l15-15c1-1 1-3 0-4s-2-3-3-3c-1 0-2 1-2 3z' /><ellipse cx='90' cy='55' rx='25' ry='14' fill='%238d6e63' /><circle cx='65' cy='50' r='8' fill='%235d4037' /><circle cx='70' cy='47' r='2' fill='%23fff' /><path fill='%233e2723' d='M62 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2zM78 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2z' /><path fill='%238d6e63' d='M70 68q0 6 6 6t6-6q0-6-6-6t-6 6z' /><rect x='85' y='62' width='12' height='6' rx='3' fill='%235d4037' /><rect x='100' y='60' width='10' height='8' rx='2' fill='%235d4037' /><path fill='%238d6e63' d='M110 72q-2 4-4 4t-4-4q0-4 4-4t4 4z' /><path fill='%233e2723' d='M20 85c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3zM120 80c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3z' /></svg>" alt="Running cat" style="width: 120px; height: auto;">
+<img id="running-cat" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><path fill='%232c3e50' d='M30 120Q10 80 30 50Q50 20 90 20Q130 20 150 50Q170 80 170 120Q170 140 150 140Q130 140 90 140Q50 140 30 120Z'/><path fill='%232c3e50' d='M40 80Q25 65 40 55Q55 45 80 45Q105 45 120 55Q135 65 140 80Q140 95 120 110Q100 125 80 120Z'/><path fill='%232c3e50' d='M100 80Q85 65 100 55Q115 45 130 45Q145 45 160 55Q175 65 180 80Q180 95 160 110Q140 125 120 120Z'/><ellipse cx='50' cy='45' rx='8' ry='6' fill='%23fff'/><ellipse cx='150' cy='45' rx='8' ry='6' fill='%23fff'/><circle cx='50' cy='40' r='3' fill='%233e596d'/><circle cx='150' cy='40' r='3' fill='%233e596d'/></svg>" alt="Running cat" style="width: 120px; height: auto;"><path fill='%233e2723' d='M30 80c-2 2-4 5-4 8s2 6 4 8c2 2 5 2 7 0l20-20c2-2 2-5 0-7s-3-5-5-5c-2 0-4 2-4 4zM50 75c-1 1-2 3-2 5s1 4 2 5c1 1 3 1 4 0l15-15c1-1 1-3 0-4s-2-3-3-3c-1 0-2 1-2 3z' /><ellipse cx='90' cy='55' rx='25' ry='14' fill='%238d6e63' /><circle cx='65' cy='50' r='8' fill='%235d4037' /><circle cx='70' cy='47' r='2' fill='%23fff' /><path fill='%233e2723' d='M62 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2zM78 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2z' /><path fill='%238d6e63' d='M70 68q0 6 6 6t6-6q0-6-6-6t-6 6z' /><rect x='85' y='62' width='12' height='6' rx='3' fill='%235d4037' /><rect x='100' y='60' width='10' height='8' rx='2' fill='%235d4037' /><path fill='%238d6e63' d='M110 72q-2 4-4 4t-4-4q0-4 4-4t4 4z' /><path fill='%233e2723' d='M20 85c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3zM120 80c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3z' /></svg>" alt="Running cat" style="width: 120px; height: auto;">
 
 <div id="confetti"></div>
 <div id="sunflower-rain"></div>
