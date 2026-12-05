@@ -582,10 +582,10 @@
     position: absolute;
     top: 50%; left: 50%;
     transform: translate(-50%, -50%);
-    width: 250px;
-    height: 300px;
-    background: #faf7f0;
-    border: 1px solid #d9c3a8;
+    width: 260px;
+    height: 320px;
+    background: #e8f5e9;
+    border: 1px solid #81c784;
     border-radius: 4px;
     box-shadow: 0 18px 50px rgba(0,0,0,0.3);
     padding: 1.75rem 1.25rem;
@@ -594,19 +594,19 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #4a3a2e;
+    color: #2e5a3c;
     font-family: 'Playfair Display', serif;
     line-height: 1.7;
     overflow: hidden;
   }
 
-  /* Fold crease lines */
+  /* Fold crease lines - soft green */
   .folded-letter::before, .folded-letter::after {
     content: '';
     position: absolute;
     left: 0; right: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, #c9b8a1, transparent);
+    background: linear-gradient(90deg, transparent, #a5d6a7, transparent);
     z-index: 0;
     opacity: 0.5;
   }
@@ -617,7 +617,7 @@
     position: absolute;
     top: 0; bottom: 0;
     width: 1px;
-    background: linear-gradient(180deg, transparent, #c9b8a1, transparent);
+    background: linear-gradient(180deg, transparent, #a5d6a7, transparent);
     z-index: 0;
     opacity: 0.4;
   }
@@ -627,14 +627,14 @@
   .letter-content-inner {
     position: relative;
     z-index: 1;
-    max-width: 210px;
+    max-width: 220px;
     margin: 0 auto;
   }
 
   .letter-content-inner blockquote {
     font-size: 1.05rem;
     font-style: italic;
-    color: #4a3a2e;
+    color: #2e5a3c;
     margin-bottom: 1.25rem;
     quotes: "“" "”";
     padding-left: 0.5rem;
@@ -642,7 +642,7 @@
   .letter-content-inner blockquote::before {
     content: open-quote;
     font-size: 2rem;
-    color: #a63d2e;
+    color: #4caf50;
     line-height: 1;
     margin-right: 0.25rem;
   }
@@ -658,13 +658,13 @@
   }
   .letter-sig .name {
     font-weight: 700;
-    color: #a63d2e;
+    color: #388e3c;
     font-size: 1.05rem;
     letter-spacing: 0.02em;
   }
   .letter-sig .from {
     font-size: 0.75rem;
-    color: #8a735f;
+    color: #66bb6a;
     font-style: italic;
   }
 
