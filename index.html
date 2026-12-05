@@ -503,50 +503,6 @@
   /* ---------- Confetti ---------- */
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
 
-  /* ---------- Running Cat ---------- */
-  #running-cat {
-    position: fixed;
-    bottom: 6rem;
-    left: -140px;
-    width: 120px;
-    height: auto;
-    z-index: 35;
-    pointer-events: auto;
-    display: none;
-    cursor: pointer;
-  }
-
-  /* Cat leg animation (running motion) */
-  #running-cat #cat-leg-path {
-    animation: catLegs 0.3s infinite alternate;
-    transform-origin: center bottom;
-  }
-
-  @keyframes catLegs {
-    0% { transform: rotate(-25deg); }
-    100% { transform: rotate(25deg); }
-  }
-
-  @keyframes runAcross {
-    0% { transform: translateX(-160px) scaleX(1); }
-    100% { transform: translateX(110vw) scaleX(1); }
-  }
-
-  /* ---------- Sunflower Petals ---------- */
-  #sunflower-rain { position: fixed; inset: 0; pointer-events: none; z-index: 32; }
-  .petal {
-    position: fixed;
-    top: -20px;
-    font-size: 1.6rem;
-    pointer-events: none;
-    z-index: 32;
-    animation: fallLinear linear infinite;
-  }
-  @keyframes fallLinear {
-    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-    100% { transform: translateY(102vh) rotate(360deg); opacity: 0; }
-  }
-
   /* ---------- Footer ---------- */
   footer {
     text-align: center; padding: 3rem 1rem 2rem;
@@ -689,15 +645,7 @@
   <p id="footer-text">Happy 1st Anniversary ❤️ &nbsp;•&nbsp; Made with love</p>
 </footer>
 
-<div class="music" id="music" title="Toggle music">
-  <span class="icon" id="music-icon">🎵</span>
-  <span id="music-text">Music</span>
-</div>
-
-<img id="running-cat" src="cat.jpg" alt="Real cat" style="width: 180px; height: auto; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);"><path fill='%232c3e50' d='M30 120Q10 80 30 50Q50 20 90 20Q130 20 150 50Q170 80 170 120Q170 140 150 140Q130 140 90 140Q50 140 30 120Z'/><path fill='%232c3e50' d='M40 80Q25 65 40 55Q55 45 80 45Q105 45 120 55Q135 65 140 80Q140 95 120 110Q100 125 80 120Z'/><path fill='%232c3e50' d='M100 80Q85 65 100 55Q115 45 130 45Q145 45 160 55Q175 65 180 80Q180 95 160 110Q140 125 120 120Z'/><ellipse cx='50' cy='45' rx='8' ry='6' fill='%23fff'/><ellipse cx='150' cy='45' rx='8' ry='6' fill='%23fff'/><circle cx='50' cy='40' r='3' fill='%233e596d'/><circle cx='150' cy='40' r='3' fill='%233e596d'/></svg>" alt="Running cat" style="width: 120px; height: auto;"><path fill='%233e2723' d='M30 80c-2 2-4 5-4 8s2 6 4 8c2 2 5 2 7 0l20-20c2-2 2-5 0-7s-3-5-5-5c-2 0-4 2-4 4zM50 75c-1 1-2 3-2 5s1 4 2 5c1 1 3 1 4 0l15-15c1-1 1-3 0-4s-2-3-3-3c-1 0-2 1-2 3z' /><ellipse cx='90' cy='55' rx='25' ry='14' fill='%238d6e63' /><circle cx='65' cy='50' r='8' fill='%235d4037' /><circle cx='70' cy='47' r='2' fill='%23fff' /><path fill='%233e2723' d='M62 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2zM78 45c-1 0-2 1-2 2s1 2 2 2 2-1 2-2-1-2-2-2z' /><path fill='%238d6e63' d='M70 68q0 6 6 6t6-6q0-6-6-6t-6 6z' /><rect x='85' y='62' width='12' height='6' rx='3' fill='%235d4037' /><rect x='100' y='60' width='10' height='8' rx='2' fill='%235d4037' /><path fill='%238d6e63' d='M110 72q-2 4-4 4t-4-4q0-4 4-4t4 4z' /><path fill='%233e2723' d='M20 85c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3zM120 80c-1 1-2 2-2 3s1 2 2 2c1 0 2-1 2-2 0-1-1-2-2-3z' /></svg>" alt="Running cat" style="width: 120px; height: auto;">
-
 <div id="confetti"></div>
-<div id="sunflower-rain"></div>
 
 <!-- Lightbox -->
 <div id="lightbox">
@@ -764,12 +712,6 @@ const CONFIG = {
 
   /* Footer */
   footerText: 'Happy 1st Anniversary ❤️  •  Made with love',
-
-  /* Optional background music (MP3/WAV URL). Leave '' to disable. */
-  musicUrl: '',
-
-  /* Confetti on click? */
-  confettiOnClick: true,
 };
 /* ============================ CONFIG ENDS ============================ */
 
@@ -945,71 +887,11 @@ function spawnHearts() {
 }
 spawnHearts();
 
-/* ---------- Button: Cat Run + Sunflower Petals ---------- */
-function triggerCatAndPetals() {
-  const cat = $('running-cat');
-
-  // Show cat at bottom-right
-  cat.style.display = 'block';
-  cat.style.position = 'fixed';
-  cat.style.bottom = '8rem';
-  cat.style.right = '2rem';
-  cat.style.left = 'auto';
-  cat.style.animation = 'catWiggle 0.5s ease-in-out 3';
-  setTimeout(() => { cat.style.animation = ''; }, 1500);
-
-  // Play cat meow sounds (sine wave with pitch drop)
-  playCatMeows(6);
-}
-
-// Generate a simple cat meow using Web Audio API
-function playCatMeows(count) {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    let time = ctx.currentTime;
-
-    for (let i = 0; i < count; i++) {
-      // A cat meow is a frequency sweep down (like "mew")
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(900 + Math.random() * 200, time);
-      osc.frequency.exponentialRampToValueAtTime(400, time + 0.4);
-      gain.gain.setValueAtTime(0.3, time);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.4);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(time);
-      osc.stop(time + 0.4);
-      time += 0.25;
-    }
-  } catch (e) {
-    // Audio not available; silently ignore
-  }
-}
-
+/* ---------- Button: Sweet Message ---------- */
 $('cta-btn').addEventListener('click', (e) => {
   e.preventDefault();
-  triggerCatAndPetals();
+  alert('You are my favorite person, my favorite place, and my favorite everything. 💖');
 });
-
-/* ---------- Music ---------- */
-const musicBtn = $('music');
-const musicIcon = $('music-icon');
-let audio = null;
-let playing = false;
-
-if (CONFIG.musicUrl) {
-  audio = new Audio(CONFIG.musicUrl);
-  audio.loop = true;
-  musicBtn.addEventListener('click', () => {
-    playing = !playing;
-    if (playing) { audio.play().catch(()=>{}); musicIcon.textContent = '⏸'; }
-    else { audio.pause(); musicIcon.textContent = '🎵'; }
-  });
-} else {
-  musicBtn.classList.add('hidden');
-}
 
 /* ---------- Edit banner ---------- */
 const banner = $('#edit-banner');
