@@ -1419,6 +1419,20 @@
       </div>
     </section>
 
+    <!-- Toronto Time Counter -->
+    <section class="card">
+      <h2>Toronto Time</h2>
+      <p class="timer-label" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
+        Current time in Toronto, Canada
+      </p>
+      <div class="timer-grid">
+        <div class="timer-box">
+          <span class="timer-num" id="toronto-time">--:--:--</span>
+          <span class="timer-label">Toronto</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 2. Love Letter (Envelope) -->
     <section class="card">
       <h2>A Letter For You 💌</h2>
@@ -1592,6 +1606,23 @@
 
     setInterval(updateTimer, 1000);
     updateTimer();
+
+    // ---------- Toronto, Canada time counter ----------
+    function updateTorontoTime() {
+      const now = new Date();
+      const torontoTime = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Toronto',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(now);
+      const el = document.getElementById('toronto-time');
+      if (el) el.textContent = torontoTime;
+    }
+
+    setInterval(updateTorontoTime, 1000);
+    updateTorontoTime();
 
     // ---------- Mobile detection ----------
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
