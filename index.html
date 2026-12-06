@@ -1417,18 +1417,25 @@
           <span class="timer-label">Seconds</span>
         </div>
       </div>
-    </section>
-
-    <!-- Toronto Time Counter -->
-    <section class="card">
-      <h2>Toronto Time</h2>
-      <p class="timer-label" style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px;">
-        Current time in Toronto, Canada
+      <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; margin-bottom: 10px; text-align: center;">
+        Toronto time
       </p>
-      <div class="timer-grid">
+      <div class="timer-grid" style="margin-bottom: 16px;">
         <div class="timer-box">
-          <span class="timer-num" id="toronto-time">--:--:--</span>
-          <span class="timer-label">Toronto</span>
+          <span class="timer-num" id="td-days">0</span>
+          <span class="timer-label">Days</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-num" id="td-hours">00</span>
+          <span class="timer-label">Hours</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-num" id="td-minutes">00</span>
+          <span class="timer-label">Minutes</span>
+        </div>
+        <div class="timer-box">
+          <span class="timer-num" id="td-seconds">00</span>
+          <span class="timer-label">Seconds</span>
         </div>
       </div>
     </section>
@@ -1607,22 +1614,26 @@
     setInterval(updateTimer, 1000);
     updateTimer();
 
-    // ---------- Toronto, Canada time counter ----------
-    function updateTorontoTime() {
-      const now = new Date();
-      const torontoTime = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'America/Toronto',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false,
-      }).format(now);
-      const el = document.getElementById('toronto-time');
-      if (el) el.textContent = torontoTime;
+    // ---------- Time together in Toronto time ----------
+    // America/Toronto is UTC-5 (EST) in December; fixed offset keeps this counter stable
+    function updateTimerToronto() {
+      const nowUtc = new Date().getTime() + new Date().getTimezoneOffset() * 60000;
+      const torontoNow = new Date(nowUtc - 5 * 60 * 60000);
+      const diff = Math.max(0, torontoNow - START_DATE);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("td-days").textContent = days;
+      document.getElementById("td-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("td-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("td-seconds").textContent = String(seconds).padStart(2, "0");
     }
 
-    setInterval(updateTorontoTime, 1000);
-    updateTorontoTime();
+    setInterval(updateTimerToronto, 1000);
+    updateTimerToronto();
 
     // ---------- Mobile detection ----------
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
