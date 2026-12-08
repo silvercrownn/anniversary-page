@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First Anniversary 💖</title>
+  <title>First Anniversary 💖 — first anniversary.mp3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1369,12 +1369,12 @@
   <!-- Floating Hearts Layer -->
   <div class="hearts-bg" id="hearts-bg"></div>
 
+  <!-- Starry Night Layer (kept visible on main page too) -->
+  <div class="stars-bg" id="stars-bg"></div>
+  <div class="moon" id="moon"><div class="moon-phase-shadow"></div></div>
+
   <!-- Cover Screen (Tap to Open) -->
   <div id="intro-screen">
-    <!-- Starry Night Layer inside cover screen -->
-    <div class="stars-bg" id="stars-bg"></div>
-    <div class="moon" id="moon"><div class="moon-phase-shadow"></div></div>
-
     <div class="envelope-btn" onclick="openPage()">
       <div class="intro-heart-wrap">
         <div class="intro-heart">💖</div>
@@ -1399,21 +1399,25 @@
       <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
         Every second since our story began:
       </p>
-      <div class="timer-grid">
+
+      <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 10px; margin-bottom: 10px; text-align: center;">
+        Toronto time
+      </p>
+      <div class="timer-grid" style="margin-bottom: 16px;">
         <div class="timer-box">
-          <span class="timer-num" id="days">365</span>
+          <span class="timer-num" id="td-days">0</span>
           <span class="timer-label">Days</span>
         </div>
         <div class="timer-box">
-          <span class="timer-num" id="hours">00</span>
+          <span class="timer-num" id="td-hours">00</span>
           <span class="timer-label">Hours</span>
         </div>
         <div class="timer-box">
-          <span class="timer-num" id="minutes">00</span>
+          <span class="timer-num" id="td-minutes">00</span>
           <span class="timer-label">Minutes</span>
         </div>
         <div class="timer-box">
-          <span class="timer-num" id="seconds">00</span>
+          <span class="timer-num" id="td-seconds">00</span>
           <span class="timer-label">Seconds</span>
         </div>
       </div>
@@ -1454,7 +1458,7 @@
           <button class="audio-btn" id="audio-btn" onclick="toggleAudio()">
             🔊 Play Audio
           </button>
-          <audio id="letter-audio" src="" preload="none"></audio>
+          <audio id="letter-audio" src="first anniversary.mp3" preload="none"></audio>
         </div>
       </div>
     </div>
@@ -1592,6 +1596,27 @@
 
     setInterval(updateTimer, 1000);
     updateTimer();
+
+    // ---------- Time together in Toronto time ----------
+    // America/Toronto is UTC-5 (EST) in December; fixed offset keeps this counter stable
+    function updateTimerToronto() {
+      const nowUtc = new Date().getTime() + new Date().getTimezoneOffset() * 60000;
+      const torontoNow = new Date(nowUtc - 5 * 60 * 60000);
+      const diff = Math.max(0, torontoNow - START_DATE);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("td-days").textContent = days;
+      document.getElementById("td-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("td-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("td-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    setInterval(updateTimerToronto, 1000);
+    updateTimerToronto();
 
     // ---------- Mobile detection ----------
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -1833,7 +1858,7 @@
   { src: "album-photos/IMG-20260828-WA0006.jpeg", cap: "better understand that" },
   { src: "album-photos/IMG-20260829-WA0011.jpeg", cap: "did i seduce you?" },
   { src: "album-photos/IMG_20260830_105648.jpg.jpeg", cap: "ohh this is nice" },
-  { src: "album-photos/IMG_20260903_102212_612.jpg.jpeg", cap: "marrige?" },
+  { src: "album-photos/IMG_20260903_102212_612.jpg.jpeg", cap: "marriage?" },
   { src: "album-photos/IMG_20260903_111315.jpg.jpeg", cap: "ofcourse kanchii" },
   { src: "album-photos/IMG-20260919-WA0008.jpeg", cap: "When?" },
   { src: "album-photos/IMG-20260921-WA0003.jpeg", cap: "my heart for you!!" },
