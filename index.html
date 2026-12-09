@@ -1473,7 +1473,7 @@
 
           <!-- Audio button -->
           <button class="audio-btn" id="audio-btn" onclick="toggleAudio()">
-            🔊 Play for My Pyari Kanchii
+            🔊 for My Pyari Kanchii
           </button>
           <audio id="letter-audio" src="anniversary-audio.mp3" preload="none"></audio>
         </div>
@@ -1558,7 +1558,7 @@
         audio.currentTime = 0;
       }
       if (btn) {
-        btn.textContent = "🔊 Play for My Pyari Kanchii";
+        btn.textContent = "🔊 for My Pyari Kanchii";
         btn.classList.remove("playing");
       }
     }
@@ -1575,11 +1575,11 @@
           btn.classList.add("playing");
         }).catch(err => {
           console.log("Audio play blocked:", err);
-          btn.textContent = "🔊 Play for My Pyari Kanchii (click to enable)";
+          btn.textContent = "🔊 for My Pyari Kanchii (click to enable)";
         });
       } else {
         audio.pause();
-        btn.textContent = "🔊 Play for My Pyari Kanchii";
+        btn.textContent = "🔊 for My Pyari Kanchii";
         btn.classList.remove("playing");
       }
     }
@@ -1590,7 +1590,7 @@
       audioEl.addEventListener("ended", () => {
         const btn = document.getElementById("audio-btn");
         if (btn) {
-          btn.textContent = "🔊 Play for My Pyari Kanchii";
+          btn.textContent = "🔊 for My Pyari Kanchii";
           btn.classList.remove("playing");
         }
       });
