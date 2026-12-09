@@ -1603,7 +1603,7 @@
           <div class="audio-section-inner">
             <h3>Our Song 🎧</h3>
             <button class="audio-btn" id="our-song-btn" onclick="toggleOurSong()">
-              🔊 Play Our Song
+              🔊 Play Audio
             </button>
             <audio id="our-song-audio" preload="none"></audio>
             <p id="audio-placeholder" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">
@@ -1749,7 +1749,7 @@
         ourSong.currentTime = 0;
       }
       if (ourBtn) {
-        ourBtn.textContent = "🔊 Play Our Song";
+        ourBtn.textContent = "🔊 Play Audio";
         ourBtn.classList.remove("playing");
       }
     }
@@ -1794,15 +1794,15 @@
 
       if (audio.paused) {
         audio.play().then(() => {
-          btn.textContent = "🔇 Pause Our Song";
+          btn.textContent = "🔇 Pause Audio";
           btn.classList.add("playing");
         }).catch(err => {
           console.log("Audio play blocked:", err);
-          btn.textContent = "🔊 Play Our Song (click to enable)";
+          btn.textContent = "🔊 Play Audio (click to enable)";
         });
       } else {
         audio.pause();
-        btn.textContent = "🔊 Play Our Song";
+        btn.textContent = "🔊 Play Audio";
         btn.classList.remove("playing");
       }
     }
@@ -1813,7 +1813,7 @@
       ourSongEl.addEventListener("ended", () => {
         const btn = document.getElementById("our-song-btn");
         if (btn) {
-          btn.textContent = "🔊 Play Our Song";
+          btn.textContent = "🔊 Play Audio";
           btn.classList.remove("playing");
         }
       });
