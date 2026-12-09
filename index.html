@@ -1558,7 +1558,7 @@
         audio.currentTime = 0;
       }
       if (btn) {
-        btn.textContent = "🔊 Play Audio";
+        btn.textContent = "🔊 Play for My Pyari Kanchii";
         btn.classList.remove("playing");
       }
     }
@@ -1571,15 +1571,15 @@
 
       if (audio.paused) {
         audio.play().then(() => {
-          btn.textContent = "🔇 Pause Audio";
+          btn.textContent = "🔇 Pause for My Pyari Kanchii";
           btn.classList.add("playing");
         }).catch(err => {
           console.log("Audio play blocked:", err);
-          btn.textContent = "🔊 Play Audio (click to enable)";
+          btn.textContent = "🔊 Play for My Pyari Kanchii (click to enable)";
         });
       } else {
         audio.pause();
-        btn.textContent = "🔊 Play Audio";
+        btn.textContent = "🔊 Play for My Pyari Kanchii";
         btn.classList.remove("playing");
       }
     }
@@ -1590,7 +1590,7 @@
       audioEl.addEventListener("ended", () => {
         const btn = document.getElementById("audio-btn");
         if (btn) {
-          btn.textContent = "🔊 Play Audio";
+          btn.textContent = "🔊 Play for My Pyari Kanchii";
           btn.classList.remove("playing");
         }
       });
