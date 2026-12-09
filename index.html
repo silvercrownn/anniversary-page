@@ -1590,11 +1590,14 @@
           </p>
           <p class="sig">Forever yours ❤️</p>
 
-          <!-- Audio button -->
-          <button class="audio-btn" id="audio-btn" onclick="toggleAudio()">
-            🔊 for My Pyari Kanchii
-          </button>
-          <audio id="letter-audio" src="anniversary-audio.mp3" preload="none"></audio>
+          <!-- Audio section - For My Pyari Kanchii -->
+          <div class="audio-section-inner">
+            <h3>For My Pyari Kanchii 🎧</h3>
+            <button class="audio-btn" id="audio-btn" onclick="toggleAudio()">
+              🔊 Play Audio
+            </button>
+            <audio id="letter-audio" src="anniversary-audio.mp3" preload="none"></audio>
+          </div>
 
           <!-- New Audio -->
           <div class="audio-section-inner">
@@ -1735,7 +1738,7 @@
         audio.currentTime = 0;
       }
       if (btn) {
-        btn.textContent = "🔊 for My Pyari Kanchii";
+        btn.textContent = "🔊 Play Audio";
         btn.classList.remove("playing");
       }
       // Stop our song audio too
@@ -1759,15 +1762,15 @@
 
       if (audio.paused) {
         audio.play().then(() => {
-          btn.textContent = "🔇 Pause for My Pyari Kanchii";
+          btn.textContent = "🔇 Pause Audio";
           btn.classList.add("playing");
         }).catch(err => {
           console.log("Audio play blocked:", err);
-          btn.textContent = "🔊 for My Pyari Kanchii (click to enable)";
+          btn.textContent = "🔊 Play Audio (click to enable)";
         });
       } else {
         audio.pause();
-        btn.textContent = "🔊 for My Pyari Kanchii";
+        btn.textContent = "🔊 Play Audio";
         btn.classList.remove("playing");
       }
     }
@@ -1778,7 +1781,7 @@
       audioEl.addEventListener("ended", () => {
         const btn = document.getElementById("audio-btn");
         if (btn) {
-          btn.textContent = "🔊 for My Pyari Kanchii";
+          btn.textContent = "🔊 Play Audio";
           btn.classList.remove("playing");
         }
       });
