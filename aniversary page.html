@@ -1553,7 +1553,7 @@
     </section>
 
     <!-- Popup Letter -->
-    <div class="letter-popup" id="letter-popup" onclick="if (event.target === this) closeLetter(event)">
+    <div class="letter-popup" id="letter-popup" onclick="closeLetterIfOutside(event)">
       <div class="letter-sheet" id="letter-sheet" onclick="event.stopPropagation()">
         <div class="handwriting">
           <div class="sticker cat" style="top: 20px; right: 24px; font-size: 34px;">🐱</div>
@@ -1733,6 +1733,13 @@
       if (ourBtn) {
         ourBtn.textContent = "🔊 Play Audio";
         ourBtn.classList.remove("playing");
+      }
+    }
+
+    function closeLetterIfOutside(e) {
+      // Only close if clicking on the popup background, not the letter itself
+      if (e.target.id === "letter-popup") {
+        closeLetter(e);
       }
     }
 
