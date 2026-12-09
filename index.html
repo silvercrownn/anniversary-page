@@ -957,6 +957,42 @@
       margin-bottom: 4px;
     }
 
+    /* Our Song Audio Section */
+    .audio-section h2 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .audio-section p {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+    }
+
+    .audio-card {
+      background: linear-gradient(135deg, #fff7ed 0%, #fefae0 100%);
+      border: 1px solid #ffe4e6;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .audio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px rgba(233, 30, 99, 0.15);
+      border-color: var(--primary-soft);
+    }
+
+    .audio-card audio {
+      width: 100%;
+      max-width: 400px;
+      height: 60px;
+      border-radius: 30px;
+    }
+
     .audio-btn:hover {
       background: var(--primary);
       color: #fff;
@@ -1627,6 +1663,20 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- 6. Our Song (Audio) -->
+    <section class="card audio-section">
+      <h2>Our Song 🎧</h2>
+      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+        A special audio just for you
+      </p>
+      <div class="audio-card">
+        <audio id="our-song-audio" controls preload="none"></audio>
+      </div>
+      <p id="audio-placeholder" style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+        Audio file coming soon — replace <code>our-song-audio.mp3</code> with your file
+      </p>
     </section>
 
     <!-- 5. Interactive Burst -->
