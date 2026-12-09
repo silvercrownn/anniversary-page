@@ -1582,7 +1582,10 @@
           <!-- New Audio -->
           <div class="audio-section-inner">
             <h3>Our Song 🎧</h3>
-            <audio id="our-song-audio" controls preload="none"></audio>
+            <button class="audio-btn" id="our-song-btn" onclick="toggleOurSong()">
+              🔊 Play Our Song
+            </button>
+            <audio id="our-song-audio" preload="none"></audio>
             <p id="audio-placeholder" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">
               Audio file coming soon — replace <code>our-song-audio.mp3</code> with your file
             </p>
@@ -1678,20 +1681,6 @@
       </div>
     </section>
 
-    <!-- 6. Our Song (Audio) -->
-    <section class="card audio-section">
-      <h2>Our Song 🎧</h2>
-      <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
-        A special audio just for you
-      </p>
-      <div class="audio-card">
-        <audio id="our-song-audio" controls preload="none"></audio>
-      </div>
-      <p id="audio-placeholder" style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
-        Audio file coming soon — replace <code>our-song-audio.mp3</code> with your file
-      </p>
-    </section>
-
     <!-- 5. Interactive Burst -->
     <div class="footer-action">
       <button class="love-btn" onclick="burstHearts()">Send Love 💖</button>
@@ -1732,6 +1721,17 @@
         btn.textContent = "🔊 for My Pyari Kanchii";
         btn.classList.remove("playing");
       }
+      // Stop our song audio too
+      const ourSong = document.getElementById("our-song-audio");
+      const ourBtn = document.getElementById("our-song-btn");
+      if (ourSong) {
+        ourSong.pause();
+        ourSong.currentTime = 0;
+      }
+      if (ourBtn) {
+        ourBtn.textContent = "🔊 Play Our Song";
+        ourBtn.classList.remove("playing");
+      }
     }
 
 
@@ -1762,6 +1762,38 @@
         const btn = document.getElementById("audio-btn");
         if (btn) {
           btn.textContent = "🔊 for My Pyari Kanchii";
+          btn.classList.remove("playing");
+        }
+      });
+    }
+
+    function toggleOurSong() {
+      const audio = document.getElementById("our-song-audio");
+      const btn = document.getElementById("our-song-btn");
+      if (!audio || !btn) return;
+
+      if (audio.paused) {
+        audio.play().then(() => {
+          btn.textContent = "🔇 Pause Our Song";
+          btn.classList.add("playing");
+        }).catch(err => {
+          console.log("Audio play blocked:", err);
+          btn.textContent = "🔊 Play Our Song (click to enable)";
+        });
+      } else {
+        audio.pause();
+        btn.textContent = "🔊 Play Our Song";
+        btn.classList.remove("playing");
+      }
+    }
+
+    // Reset Our Song button text when audio ends naturally
+    const ourSongEl = document.getElementById("our-song-audio");
+    if (ourSongEl) {
+      ourSongEl.addEventListener("ended", () => {
+        const btn = document.getElementById("our-song-btn");
+        if (btn) {
+          btn.textContent = "🔊 Play Our Song";
           btn.classList.remove("playing");
         }
       });
