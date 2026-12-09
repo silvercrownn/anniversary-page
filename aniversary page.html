@@ -993,6 +993,32 @@
       border-radius: 30px;
     }
 
+    /* New Audio inside letter */
+    .audio-section-inner {
+      background: linear-gradient(135deg, #fff7ed 0%, #fefae0 100%);
+      border: 1px solid #ffe4e6;
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-section-inner h3 {
+      font-family: 'Caveat', cursive;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0 0 12px;
+    }
+
+    .audio-section-inner audio {
+      width: 100%;
+      max-width: 300px;
+      height: 55px;
+      border-radius: 30px;
+      margin-bottom: 8px;
+    }
+
     .audio-btn:hover {
       background: var(--primary);
       color: #fff;
@@ -1557,6 +1583,15 @@
             🔊 for My Pyari Kanchii
           </button>
           <audio id="letter-audio" src="anniversary-audio.mp3" preload="none"></audio>
+
+          <!-- New Audio -->
+          <div class="audio-section-inner">
+            <h3>Our Song 🎧</h3>
+            <audio id="our-song-audio" controls preload="none"></audio>
+            <p id="audio-placeholder" style="color: var(--text-muted); font-size: 0.85rem; margin-top: 8px;">
+              Audio file coming soon — replace <code>our-song-audio.mp3</code> with your file
+            </p>
+          </div>
         </div>
       </div>
     </div>
