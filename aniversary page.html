@@ -880,19 +880,31 @@
     /* Audio button */
     .audio-btn {
       margin-top: 20px;
-      padding: 10px 20px;
-      border-radius: 999px;
-      border: 2px solid var(--primary);
-      background: rgba(225, 29, 72, 0.1);
+      padding: 14px 28px;
+      border-radius: 20px;
+      border: 1px solid #ffe4e6;
+      background: linear-gradient(135deg, #fff7ed 0%, #fefae0 100%);
       color: var(--primary);
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: var(--shadow);
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-left: auto;
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary-soft);
+      box-shadow: 0 25px 50px rgba(233, 30, 99, 0.15);
+    }
+
+    .audio-btn.playing {
+      background: var(--primary);
+      color: #fff;
+      animation: pulseAudio 1.5s ease-in-out infinite;
     }
 
     /* Songs Section */
@@ -1017,23 +1029,6 @@
       height: 55px;
       border-radius: 30px;
       margin-bottom: 8px;
-    }
-
-    .audio-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      transform: scale(1.05);
-    }
-
-    .audio-btn.playing {
-      background: var(--primary);
-      color: #fff;
-      animation: pulseAudio 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulseAudio {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
     }
 
     /* Memories / Milestones */
